@@ -40,8 +40,9 @@
     .brand { display: flex; align-items: center; gap: 14px; }
     .brand-mark {
       display: grid; place-items: center; width: 48px; height: 48px;
-      border-radius: 16px; background: rgba(255,255,255,.16); font-size: 25px;
+      overflow: hidden; border-radius: 16px; background: rgba(255,255,255,.16);
     }
+    .brand-mark img { display: block; width: 44px; height: 44px; object-fit: contain; }
     .brand small { display: block; color: #c9efea; letter-spacing: .12em; font-size: .76rem; }
     .brand strong { display: block; font-size: 1.15rem; letter-spacing: .04em; }
     .hero h1 { max-width: 670px; margin: 45px 0 8px; font-size: clamp(2rem, 6vw, 3.65rem); line-height: 1.18; letter-spacing: -.04em; }
@@ -118,7 +119,7 @@
   <div class="page">
     <header class="hero">
       <div class="hero-inner">
-        <div class="brand"><div class="brand-mark">♥</div><div><small>SHANG SHAN TANG</small><strong>上善堂健康工具</strong></div></div>
+        <div class="brand"><div class="brand-mark"><img src="bpTool_icon.gif" alt="上善堂花朵圖示"></div><div><small>Eric Lin Health Clinic</small><strong>上善堂健康工具</strong></div></div>
         <h1>血壓分析</h1>
         <p>輸入本次量測數值，快速查看結果與對應的辨證參考。</p>
       </div>
