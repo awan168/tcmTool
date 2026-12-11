@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f766e">
+  <title>上善堂｜血壓分析</title>
+  <style>
+    :root {
+      --ink: #173331;
+      --muted: #657875;
+      --line: #dbe8e4;
+      --paper: #f5faf8;
+      --card: #ffffff;
+      --brand: #0f766e;
+      --brand-dark: #115e59;
+      --accent: #e7f5f0;
+      --warning: #b45309;
+      --shadow: 0 14px 35px rgba(24, 72, 67, .10);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      line-height: 1.7;
+    }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    .page { min-height: 100vh; }
+    .hero {
+      color: #fff;
+      background: linear-gradient(135deg, #0b4f4a, #0f766e 62%, #2a9d8f);
+      padding: 30px 20px 76px;
+    }
+    .hero-inner, .main { width: min(1080px, calc(100% - 32px)); margin: 0 auto; }
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .brand-mark {
+      display: grid; place-items: center; width: 48px; height: 48px;
+      border-radius: 16px; background: rgba(255,255,255,.16); font-size: 25px;
+    }
+    .brand small { display: block; color: #c9efea; letter-spacing: .12em; font-size: .76rem; }
+    .brand strong { display: block; font-size: 1.15rem; letter-spacing: .04em; }
+    .hero h1 { max-width: 670px; margin: 45px 0 8px; font-size: clamp(2rem, 6vw, 3.65rem); line-height: 1.18; letter-spacing: -.04em; }
+    .hero p { max-width: 620px; margin: 0; color: #d4f3ef; font-size: 1.05rem; }
+    .main { margin-top: -42px; padding-bottom: 60px; position: relative; }
+    .tabs { display: flex; gap: 8px; padding: 8px; overflow-x: auto; border-radius: 18px; background: rgba(255,255,255,.93); box-shadow: var(--shadow); }
+    .tab { flex: 1 0 auto; min-height: 46px; border: 0; border-radius: 12px; padding: 9px 18px; color: var(--muted); background: transparent; font-weight: 700; }
+    .tab.active { color: #fff; background: var(--brand); box-shadow: 0 5px 14px rgba(15,118,110,.25); }
+    .panel { display: none; padding-top: 24px; }
+    .panel.active { display: block; }
+    .card { border: 1px solid var(--line); border-radius: 22px; background: var(--card); box-shadow: var(--shadow); }
+    .card-header { padding: 25px 26px 8px; }
+    .eyebrow { margin: 0 0 4px; color: var(--brand); font-size: .78rem; font-weight: 800; letter-spacing: .13em; }
+    h2, h3 { margin: 0; line-height: 1.3; }
+    h2 { font-size: clamp(1.35rem, 3vw, 1.8rem); }
+    .subtle { color: var(--muted); margin: 7px 0 0; font-size: .93rem; }
+    .card-body { padding: 18px 26px 26px; }
+    .measure-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .measure { padding: 18px; border: 1px solid var(--line); border-radius: 17px; background: #fbfefd; }
+    label { display: block; color: var(--muted); font-size: .86rem; font-weight: 700; }
+    .measure label { color: var(--ink); font-size: .98rem; }
+    .input-wrap { display: flex; align-items: center; gap: 9px; margin-top: 8px; }
+    input[type="number"] { width: 100%; min-height: 50px; border: 2px solid var(--line); border-radius: 12px; padding: 8px 12px; color: var(--ink); background: #fff; font-size: 1.25rem; font-weight: 750; outline: none; }
+    input[type="number"]:focus { border-color: var(--brand); box-shadow: 0 0 0 4px rgba(15,118,110,.12); }
+    .unit { color: var(--muted); white-space: nowrap; font-size: .88rem; }
+    .settings { margin-top: 22px; padding: 18px; border-radius: 17px; background: var(--accent); }
+    .settings-title { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 13px; }
+    .settings-title h3 { font-size: 1rem; }
+    .settings-title span { color: var(--brand-dark); font-size: .8rem; }
+    .threshold-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .threshold-grid input { min-height: 42px; padding: 6px 9px; font-size: 1rem; background: rgba(255,255,255,.78); }
+    .action-row { display: flex; align-items: center; gap: 14px; margin-top: 22px; }
+    .primary { min-height: 52px; flex: 1; border: 0; border-radius: 13px; color: #fff; background: var(--brand); font-weight: 800; box-shadow: 0 7px 15px rgba(15,118,110,.22); }
+    .primary:hover { background: var(--brand-dark); }
+    .reset { border: 0; color: var(--brand-dark); background: transparent; font-weight: 700; }
+    .result { min-height: 95px; margin-top: 20px; padding: 19px 20px; border-left: 5px solid var(--brand); border-radius: 14px; background: #f0faf7; }
+    .result.is-error { border-color: var(--warning); background: #fff8ed; }
+    .result-title { margin: 0 0 8px; color: var(--brand-dark); font-weight: 800; }
+    .result p { margin: 0; }
+    .result ul { margin: 8px 0 0; padding-left: 1.2em; }
+    .result-detail { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; padding-top: 15px; border-top: 1px solid rgba(15,118,110,.18); }
+    .result-detail section { padding: 12px 14px; border-radius: 12px; background: rgba(255,255,255,.7); }
+    .result-detail h4 { margin: 0 0 4px; color: var(--brand-dark); font-size: .88rem; }
+    .result-detail p { color: var(--ink); font-size: .9rem; }
+    .result-note { margin-top: 13px !important; color: var(--muted) !important; font-size: .8rem !important; }
+    .info-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 20px; }
+    .info-card { padding: 20px; border: 1px solid var(--line); border-radius: 18px; background: var(--card); }
+    .info-icon { font-size: 1.5rem; }
+    .info-card h3 { margin-top: 7px; font-size: 1rem; }
+    .info-card p { margin: 6px 0 0; color: var(--muted); font-size: .9rem; }
+    .embedded { overflow: hidden; padding: 0; }
+    .embedded iframe { display: block; width: 100%; min-height: 760px; border: 0; }
+    .notice { margin-top: 18px; padding: 14px 16px; border-radius: 12px; color: #76501d; background: #fff6df; font-size: .88rem; }
+    footer { padding: 28px 20px 40px; color: var(--muted); text-align: center; font-size: .8rem; }
+    @media (max-width: 700px) {
+      .hero { padding: 22px 16px 68px; }
+      .hero-inner, .main { width: min(100% - 24px, 1080px); }
+      .hero h1 { margin-top: 34px; }
+      .hero p { font-size: .94rem; }
+      .tabs { border-radius: 15px; }
+      .tab { padding: 8px 12px; font-size: .88rem; }
+      .card-header, .card-body { padding-left: 18px; padding-right: 18px; }
+      .measure-grid, .info-grid { grid-template-columns: 1fr; }
+      .result-detail { grid-template-columns: 1fr; }
+      .threshold-grid { grid-template-columns: 1fr 1fr; }
+      .action-row { align-items: stretch; flex-direction: column; }
+      .reset { min-height: 35px; }
+      .embedded iframe { min-height: 900px; }
+    }
+    @media (max-width: 370px) { .threshold-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <div class="hero-inner">
+        <div class="brand"><div class="brand-mark">♥</div><div><small>SHANG SHAN TANG</small><strong>上善堂健康工具</strong></div></div>
+        <h1>血壓分析</h1>
+        <p>輸入本次量測數值，快速查看結果與對應的辨證參考。</p>
+      </div>
+    </header>
+
+    <main class="main">
+      <nav class="tabs" aria-label="功能選單">
+        <button class="tab active" data-panel="analysis">快速分析</button>
+        <button class="tab" data-panel="high">高血壓方劑</button>
+        <button class="tab" data-panel="low">低血壓方劑</button>
+      </nav>
+
+      <section id="analysis" class="panel active">
+        <div class="card">
+          <div class="card-header"><p class="eyebrow">BLOOD PRESSURE CHECK</p><h2>輸入血壓數值</h2><p class="subtle">請輸入血壓計顯示的收縮壓與舒張壓。</p></div>
+          <div class="card-body">
+            <div class="measure-grid">
+              <div class="measure"><label for="hiBP">收縮壓／高壓</label><div class="input-wrap"><input id="hiBP" type="number" inputmode="numeric" value="120" step="1" min="0"><span class="unit">mmHg</span></div></div>
+              <div class="measure"><label for="loBP">舒張壓／低壓</label><div class="input-wrap"><input id="loBP" type="number" inputmode="numeric" value="80" step="1" min="0"><span class="unit">mmHg</span></div></div>
+            </div>
+
+            <div class="settings">
+              <div class="settings-title"><h3>分析標準</h3><span>可依需要調整</span></div>
+              <div class="threshold-grid">
+                <label>高壓上限<input id="hiBPMax" type="number" inputmode="numeric" value="160" step="1" min="0"></label>
+                <label>高壓下限<input id="hiBPMin" type="number" inputmode="numeric" value="110" step="1" min="0"></label>
+                <label>低壓上限<input id="loBPMax" type="number" inputmode="numeric" value="95" step="1" min="0"></label>
+                <label>低壓下限<input id="loBPMin" type="number" inputmode="numeric" value="70" step="1" min="0"></label>
+              </div>
+            </div>
+
+            <div class="action-row"><button class="primary" id="calculate">分析我的血壓</button><button class="reset" id="reset" type="button">恢復預設標準</button></div>
+            <div id="demo" class="result" aria-live="polite"><p class="result-title">分析結果</p><p>請按「分析我的血壓」查看結果。</p></div>
+          </div>
+        </div>
+        <div class="info-grid">
+          <div class="info-card"><div class="info-icon">📏</div><h3>固定姿勢再量測</h3><p>測量前安靜休息，手臂與心臟保持同高。</p></div>
+          <div class="info-card"><div class="info-icon">📝</div><h3>留下每次紀錄</h3><p>建議在相近時間測量，觀察一段時間的變化。</p></div>
+          <div class="info-card"><div class="info-icon">⚕️</div><h3>結果僅供參考</h3><p>若數值持續異常或有不適，請尋求專業醫療協助。</p></div>
+        </div>
+      </section>
+
+      <section id="high" class="panel"><div class="card embedded"><iframe title="高血壓方劑分析" src="sym_高血壓.html"></iframe></div></section>
+      <section id="low" class="panel"><div class="card embedded"><iframe title="低血壓方劑分析" src="sym_低血壓.html"></iframe></div></section>
+    </main>
+    <footer>上善堂血壓分析工具 · 本頁資訊不能取代醫師診斷或治療</footer>
+  </div>
+
+  <script>
+    const defaults = { hiMax: 160, hiMin: 110, loMax: 95, loMin: 70 };
+    const statusText = {
+      highHigh: "【高壓高／低壓高】可能屬高血壓型態，建議持續紀錄並諮詢專業人員。",
+      highNormal: "【高壓高／低壓正常】可能屬收縮壓偏高型態，建議留意量測趨勢。",
+      highLow: "【高壓高／低壓低】可能與血管、心肌或氣血狀態有關，建議尋求專業評估。",
+      lowHigh: "【高壓低／低壓高】可能屬舒張壓偏高型態，建議持續觀察並諮詢專業人員。",
+      lowLow: "【高壓低／低壓低】可能屬低血壓型態；若伴隨頭暈、昏厥等不適，請儘速就醫。",
+      lowNormal: "【高壓低／低壓正常】可能代表氣血偏虧，建議結合身體狀況請專業人員評估。",
+      normalHigh: "【高壓正常／低壓高】可能增加心臟負荷，建議持續紀錄並尋求專業評估。",
+      normalLow: "【高壓正常／低壓低】可能與心肌或氣血狀態有關，建議結合症狀諮詢專業人員。"
+    };
+    const tcmDetails = {
+      "high-high": { view: "氣血皆實，偏向實性高血壓；需留意頭脹痛、血管阻塞等表現。", formulas: "黃連解毒湯、三黃瀉心湯；可參考防風通聖散。" },
+      "high-normal": { view: "收縮壓偏高，可能與心性高血壓、頸椎或椎動脈狀態有關。", formulas: "可參考六味地黃丸，並依辨證配合澤瀉等。" },
+      "high-low": { view: "收縮壓偏高而舒張壓偏低，可能涉及腎陰虛、血虛或心肌缺血。", formulas: "知柏地黃丸；血虛辨證可參考三黃補血湯。" },
+      "low-high": { view: "舒張壓偏高，可能屬單純舒張性高血壓，與血管及血流不暢有關。", formulas: "四逆湯、桂附地黃丸；腎性水腫辨證可參考濟生腎氣丸。" },
+      "low-low": { view: "高壓、低壓皆偏低，傳統中醫常從氣血不足、陽氣不足方向辨證。", formulas: "十全大補湯、補中益氣湯、參附湯。" },
+      "low-normal": { view: "收縮壓偏低而舒張壓在範圍內，可能與氣血虧虛有關。", formulas: "桂附地黃丸；仍需配合體質與症狀辨證。" },
+      "normal-high": { view: "收縮壓正常而舒張壓偏高，可能增加心臟負荷，需留意腎性因素。", formulas: "四逆湯、桂附地黃丸；可參考還少丹、聖愈湯。" },
+      "normal-low": { view: "收縮壓正常而舒張壓偏低，可能涉及腎陰虛、心肌缺血或氣血不足。", formulas: "六味地黃丸、參苓白朮散、補中益氣湯；可合參天王補心丹。" },
+      "normal-normal": { view: "目前數值落在您設定的正常範圍內，仍應配合脈象、症狀與長期紀錄判斷。", formulas: "無固定方劑；沒有症狀時不建議自行服用降壓或補益方。" }
+    };
+
+    const $ = (id) => document.getElementById(id);
+    function readNumber(id) {
+      const raw = $(id).value.trim();
+      return raw === "" ? NaN : Number(raw);
+    }
+    function showResult(message, error = false, detail = null) {
+      $("demo").className = "result" + (error ? " is-error" : "");
+      const detailHtml = detail ? `<div class="result-detail"><section><h4>中醫辨證參考</h4><p>${detail.view}</p></section><section><h4>方劑參考</h4><p>${detail.formulas}</p></section></div><p class="result-note">以上內容是傳統中醫的辨證參考，方劑須由合格中醫師依個人狀況判斷，不宜自行用藥。</p>` : "";
+      $("demo").innerHTML = `<p class="result-title">分析結果</p><p>${message}</p>${detailHtml}`;
+    }
+    function calculate() {
+      const x = readNumber("hiBP"), y = readNumber("loBP");
+      const hiMax = readNumber("hiBPMax"), hiMin = readNumber("hiBPMin");
+      const loMax = readNumber("loBPMax"), loMin = readNumber("loBPMin");
+      if (![x, y, hiMax, hiMin, loMax, loMin].every(Number.isFinite)) return showResult("請輸入有效的數字。", true);
+      if (hiMin > hiMax || loMin > loMax) return showResult("請確認每一組標準的下限沒有高於上限。", true);
+      // 先獨立判斷高壓、低壓狀態，再組合成最後結果，避免自訂門檻後漏判。
+      const hiLevel = x > hiMax ? "high" : x < hiMin ? "low" : "normal";
+      const loLevel = y > loMax ? "high" : y < loMin ? "low" : "normal";
+      const resultMap = {
+        "high-high": statusText.highHigh,
+        "high-normal": statusText.highNormal,
+        "high-low": statusText.highLow,
+        "low-high": statusText.lowHigh,
+        "low-low": statusText.lowLow,
+        "low-normal": statusText.lowNormal,
+        "normal-high": statusText.normalHigh,
+        "normal-low": statusText.normalLow,
+        "normal-normal": "一切正常"
+      };
+      const resultKey = `${hiLevel}-${loLevel}`;
+      const message = resultMap[resultKey];
+      showResult(`收縮壓 ${x} / 舒張壓 ${y} mmHg：${message}`, false, tcmDetails[resultKey]);
+    }
+    $("calculate").addEventListener("click", calculate);
+    $("reset").addEventListener("click", () => { Object.entries(defaults).forEach(([key, value]) => $(key).value = value); calculate(); });
+    document.querySelectorAll(".tab").forEach((tab) => tab.addEventListener("click", () => {
+      document.querySelectorAll(".tab, .panel").forEach((item) => item.classList.remove("active"));
+      tab.classList.add("active");
+      $(tab.dataset.panel).classList.add("active");
+    }));
+    ["hiBP", "loBP", "hiBPMax", "hiBPMin", "loBPMax", "loBPMin"].forEach((id) => $(id).addEventListener("keydown", (event) => { if (event.key === "Enter") calculate(); }));
+  </script>
+</body>
+</html>

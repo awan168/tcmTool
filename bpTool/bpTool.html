@@ -1,0 +1,232 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>上善堂血壓分析程式</title>
+  <link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+  <link rel="stylesheet" href="https://jqueryui.com/resources/demos/style.css">
+  <script src="https://code.jquery.com/jquery-1.12.4.js"></script>
+  <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
+
+  <script>
+
+          var bpStatus = 0;
+          var status_00 = "血壓正常";
+          var status_01 = "<br><br>【高壓高/低壓高】<br><br>\
+    --- 代表是高血壓病，高血壓十年易得冠心病，二十年易得腦中風。<br>\
+    --- 氣血皆實，實性高血壓。180是收縮壓增高，是高血壓引起，100是舒張壓，是血燥，腎陰實水分不足造成的血栓。<br>\
+    --- 方就以黃連為主，只要有黃連的藥都有效果，像黃連解毒湯、三黃瀉心湯都有效。<br>\
+    --- 原發性高血壓，用防風通聖散; 貧血性高血壓 ，用八物降下湯 或 黃連解毒湯+六味地黃丸; 肝陰實的收縮性高血壓，用鉤藤散或天麻鉤藤飲<br>\
+    --- 表現: 頭脹痛，屬於陽虛或陰實的現象(血栓堵塞，所以易造成腦中風或是腦血栓，而腦血栓是以靜脈堵塞為主）";
+          var status_02 = "<br><br>【高壓高/低壓正常】<br><br> \
+                           --- 代表是頸椎病，椎管狹窄或椎動脈狹窄，中風六大成因之一。 <br>\
+                           --- 心性高血壓的收縮壓增高，我們用苦寒藥給他瀉火(如: 生澤瀉五錢當水喝，一週後降50以上)<br>\
+                           --- 六味地黃丸但重用澤瀉: 降血壓有山茱萸、牡丹皮、澤瀉、茯苓。降血糖是淮山藥、熟地黃<br>\
+                          ";
+
+          var status_03 = "<br><br>【高壓高/低壓低】<br><br> \
+                           --- 代表頸椎病和心肌缺血，血管動脈阻塞與硬化程度比較高<br>\
+                           --- 這是腎陰虛，腎水不足，也就是貧血，貧血引起的高血壓，我們叫貧血性收縮性高血壓，這個時候就用知柏地黃丸來治療。 他的收縮壓太高，舒張壓太低，70、50，比正常的男女還要低，這叫腎陰虛，腎水不足，貧血的現象。我們人因為貧血，不知不覺為了生理需要，血管會自動收縮，而血壓上升。臨床表現是臉紅，但是頭會抽痛。造成病變是動脈，陰虛而動脈梗塞的現象。    <br>\
+                           --- 血管硬化症，六脈俱大，按之中空，芤脈之證時: 改用三黃補血湯（四物湯用二地加黃耆、牡丹皮、升麻、柴胡）<br>\
+                          ";
+
+          var status_04 = "<br><br>【高壓低/低壓高】 <br><br> \
+                           --- 低壓高稱單純舒張性高血壓，低壓高是血管與血流不暢引起的，遺傳性高血壓、頸椎病等，長坐的人容易，就容易使心臟軟弱，時間久了，心臟收縮就會無力，那麼高壓和低壓就比較接近了<br>\
+                          ";
+
+          var status_05 = "<br><br>【高壓低/低壓低】代表是低血壓病，中風六大成因之一。<br><br> \
+                           --- 十全大補湯(人參)<br>\
+                           --- 補中益氣湯<br>\
+                           --- 參附湯<br>\
+                          ";
+
+          var status_06 = "<br><br>【高壓低/低壓正常】<br><br> \
+                           --- 代表氣血虧。(桂附地黃丸)<br>\
+                          ";
+
+          var status_07 = "<br><br>【高壓正常/低壓高】<br><br> \
+                           --- 代表心臟負荷大，易成心衰。<br>\
+                           --- 用四逆湯或者是屬於桂附地黃丸調整腎性高血壓，把他降下來 <br>\
+                           --- 腎不納氣的肺動脈缺氧性高血壓，抽血檢查腎素Renin會增高，這個腎素是血管加壓素，抽血檢查腎素會增高，這個增高會造成血壓上升，我們叫舒張性高血壓<br>\
+                           --- 腎陽虛，腎不納氣之舒張性高血壓，可用桂附地黃丸+柴胡加龍牡湯。<br>\
+                           --- 腎陰實，就是腎性水腫性高血壓，可用濟生腎氣丸。<br>\
+                           --- 降舒張壓四強: 懷牛膝、巴戟天、肉蓯蓉、杜仲(也可用還少丹、聖愈湯)<br>\
+                           --- 抽血檢查，他血液中的Renin腎素增高的話，可以吃人參降血壓；如果他的高血壓抽血檢查結果，腎素Renin正常的話，人參就不能吃，越吃血壓越高。因此你要鑑別這個人的高血壓是不是因為缺氧而造成，缺氧的話他血液中的腎素就會增高，抽血檢查就曉得<br>\
+                          ";
+
+          var status_08 = "<br><br>【高壓正常/低壓低】<br><br> \
+                           --- 舒張壓是腎陰，舒張壓低就是腎陰虛，其實就是六味地黃丸<br>\
+                           --- 代表心肌缺血，易成冠心病。<br>\
+                           --- 參苓白朮散/補中益氣湯 + 天王補心丹<br>\
+                          ";
+
+
+
+
+
+
+  </script>
+
+
+<!---         # 
+         # +--- 高壓高
+         # |+--- 高壓低
+         # ||+--- 低壓高
+         # |||+--- 低壓低
+         # ||||
+         # vvvv
+         # 0000   0   0. 【高壓正常/低壓正常】 正常
+         # 1010  10   1. 【高壓高/低壓高】代表是高血壓病，高血壓十年得冠心病，二十年得腦中風。(氣血皆實，實性高血壓。180是收縮壓增高，是高血壓引起，100是舒張壓，是血燥，腎陰實水分不足造成的血栓)(方就以黃連為主，只要有黃連的藥都有效果，像黃連解毒湯、三黃瀉心湯都有效)(表現: 頭脹痛: 陽虛或陰實的現象(血栓形成)(易中風) : 腦血栓是以靜脈堵塞為主)
+         # 1000   8   2. 【高壓高/低壓正常】代表是頸椎病，椎管狹窄或椎動脈狹窄，中風六大成因之一。 ==> 心性高血壓的收縮壓增高，我們用苦寒藥給他瀉火(如: 生澤瀉五錢當水喝，一週後降50以上)(六味丸: 降血壓有山茱萸、牡丹皮、澤瀉、茯苓。降血糖是淮山藥、熟地黃)
+         # 1001   9   3. 【高壓高/低壓低】代表頸椎病和心肌缺血，血管動脈阻塞與硬化程度比較高(這是腎陰虛，腎水不足，也就是貧血，貧血引起的高血壓，我們叫貧血性收縮性高血壓，這個時候就用知柏地黃丸來治療。 他的收縮壓太高，舒張壓太低，70、50，比正常的男女還要低，這叫腎陰虛，腎水不足，貧血的現象。我們人因為貧血，不知不覺為了生理需要，血管會自動收縮，而血壓上升。表現: 頭抽痛: 陰虛 : 動脈梗塞)(血管硬化症，六脈俱大，按之中空，芤脈之證時: 改用三黃補血湯（四物湯加黃耆、牡丹皮、升麻、柴胡）)
+         # 0110   6   4. 【高壓低/低壓高) 低表低壓高稱單純舒張期高血壓，低壓高是血管與血流不暢引起的，遺傳性高血壓、頸椎病等，長坐的人容易，就容易使心臟軟弱，時間久了，心臟收縮就會無力，那麼高壓和低壓就比較接近了
+         # 0101   5   4. 【高壓低/低壓低】代表是低血壓病，中風六大成因之一。(十全大補湯)(人參)(補中益氣湯)
+         # 0100   4   5. 【高壓低/低壓正常】代表氣血虧。(桂附地黃丸)
+         # 0010   2   6. 【高壓正常/低壓高】代表心臟負荷大，易成心衰。==> 用四逆湯或者是屬於桂附地黃丸調整腎性高血壓，把他降下來 (腎不納氣的肺動脈缺氧性高血壓，抽血檢查腎素Renin會增高，這個腎素是血管加壓素， 抽血檢查腎素會增高，這個增高會造成血壓上升，我們叫舒張性高血壓)(降舒張壓四強: 淮牛膝、巴戟天、肉蓯蓉、杜仲)(也可用還少丹)(聖愈湯)(抽血檢查，他血液中的Renin腎素 增高的話，可以吃人參降血壓；如果他的高血壓抽血檢查結果，腎活素Renin正常的話，人參 就不能吃，越吃血壓越高，因此你要鑑別這個人的高血壓是不是因為缺氧而造成，缺氧的話， 他血液中的腎活素就會增高，抽血檢查就曉得)
+         # 0001   1   7. 【高壓正常/低壓低】代表心肌缺血，易成冠心病。(參苓白朮散)
+         #
+         # 收縮壓（高壓，體現心髒的每搏輸出功），舒張壓（低壓體現外周血管阻力）
+         # 低壓值代表心壓
+         # 最高不能超過95
+         # 最低不能低於70
+         #
+         # 高壓值代表腦壓
+         # 最高不能超過160
+         # 最低不能低於110
+         #
+         # 舒張壓太高，叫腎性高血壓；收縮壓太高，叫心性高血壓
+         #
+         # 舒張壓高，用桂附地黃丸；收縮壓高，用知柏地黃丸，各有攸當
+         #
+         # 方劑:
+         #  --- 四物湯造血要120天，無法馬上補血，要用四物湯加人參、黃耆的聖愈湯，就是則又當補氣、生血，助陽生陰長之理，不能光用四物湯
+         #  --- 尿毒症病人，排便不爽很黏，血虛之高血壓: 四物湯加木香檳榔(或加木香檳榔丸)
+         #  --- 小續命湯也是治 療腎性高血壓，因為寒冷血壓增高的，麻黃也要用到一兩重。
+         #
+         # 單味藥: 
+         #        --- 生決明子、石決明(可治便秘)治高血壓引起目赤
+         #        --- 菊花治高血壓引起目赤
+         #        --- 生地增加血漿量(故能清熱)
+         #        --- 黃耆生用是血管收縮劑，但是鹽水炒過他是血管擴張劑，所以能降低腎臟的血壓，而達到利尿效果，因此治療蛋白尿跟腎性高血壓有效
+--->
+
+
+  <script>
+  $( function() {
+    $( "#tabs" ).tabs();
+  } );
+  </script>
+     <style>
+    img {
+       max-width: 100%;
+       height: auto;
+    }
+    div.a{
+    width: auto;
+    border: 1px solid black;
+    }
+    </style>
+</head>
+<body>
+         <img src="bpTool_title.png" height="218" width="700" > 
+         <!--<p>數位人生哲學起課程式</p>-->
+ 
+<div id="tabs">
+  <ul>
+    <li><a href="#tabs-0_0">血壓快速分析</a></li>
+    <li><a href="#tabs-1">高血壓方劑分析</a></li>
+    <li><a href="#tabs-2">低血壓方劑分析</a></li>
+  </ul>
+
+<!----[ TABS-0_0 ]-------------->
+<div id="tabs-0_0"> 
+
+
+[高]收縮壓: <input type="number" id="hiBP" value="120" step="1">mmHg <br>
+[低]舒張壓: <input type="number" id="loBP" value="80" step="1">mmHg <br><br>
+
+血壓標準設定：<br>
+高壓上限: <input type="number" id="hiBPMax" value="160" step="1"> mmHg
+高壓下限: <input type="number" id="hiBPMin" value="110" step="1"> mmHg<br>
+低壓上限: <input type="number" id="loBPMax" value="95" step="1"> mmHg
+低壓下限: <input type="number" id="loBPMin" value="70" step="1"> mmHg<br>
+
+<button onclick="myFunction()">計算</button>
+
+<p id="demo"></p>
+
+<script>
+function myFunction() {
+    function readNumber(id) {
+        var value = document.getElementById(id).value.trim();
+        return value === "" ? NaN : Number(value);
+    }
+
+    var x = readNumber("hiBP");
+    var y = readNumber("loBP");
+    var hiMax = readNumber("hiBPMax");
+    var hiMin = readNumber("hiBPMin");
+    var loMax = readNumber("loBPMax");
+    var loMin = readNumber("loBPMin");
+
+    if (![x, y, hiMax, hiMin, loMax, loMin].every(Number.isFinite)) {
+        document.getElementById("demo").innerHTML = "請輸入有效的數字。";
+        return;
+    }
+    if (hiMin > hiMax || loMin > loMax) {
+        document.getElementById("demo").innerHTML = "請確認每一組標準的下限沒有高於上限。";
+        return;
+    }
+
+    noteNow = "根據您輸入的資料，我們計算您的血壓分析結果是: "
+    if      ((x<=hiMax) && (x>=hiMin) && (y<=loMax) && (y>=loMin)) { noteNow += "一切正常"; }
+    else if ((x>=hiMax) &&  (y>=loMax)) { noteNow += status_01; }
+    else if ((x>=hiMax) &&  (loMin<=y) && (y<=loMax)) { noteNow += status_02; }
+    else if ((x>=hiMax) &&  (y<=loMin)) { noteNow += status_03; }
+    else if ((x<=hiMin) &&  (y>=loMax)) { noteNow += status_04; }
+    else if ((x<=hiMin) &&  (y<=loMin)) { noteNow += status_05; }
+    else if ((x<=hiMin) &&  (loMin<=y) && (y<=loMax)) { noteNow += status_06; }
+    else if ((hiMin<=x) && (x<=hiMax) &&  (y>=loMax)) { noteNow += status_07; }
+    else if ((hiMin<=x) && (x<=hiMax) &&  (y<=loMin)) { noteNow += status_08; }
+    document.getElementById("demo").innerHTML = noteNow
+}
+</script>
+
+    <!---document.getElementById("demo").innerHTML = x+"  "+y; --->
+
+
+</div>
+
+
+
+<!----[ TABS-1 ]-------------->
+<div id="tabs-1"> 
+
+<div id="noteNow1"></div>
+
+<script>
+        document.getElementById("noteNow1").innerHTML = '<object width="900" height="2900" type="text/html" data="sym_高血壓.html"></object>';
+</script>
+
+</div> 
+
+<!----[ TABS]-------------->
+<div id="tabs-2"> 
+
+<div id="noteNow2"></div>
+
+<script>
+        document.getElementById("noteNow2").innerHTML = '<object width="900" height="2900" type="text/html" data="sym_低血壓.html"></object>';
+</script>
+
+</div> 
+
+
+
+
+
+ 
+</body>
+</html>
+
